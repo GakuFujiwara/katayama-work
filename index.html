@@ -7,20 +7,27 @@
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   html, body { margin: 0; }
+  :root {
+    --pad: clamp(16px, 5vmin, 72px);
+    --gap: clamp(8px, 2.5vmin, 36px);
+  }
   body {
     background: #fafafa;
-    min-height: 100vh;
+    height: 100vh;
+    height: 100svh;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: clamp(16px, 5vw, 80px);
+    padding: var(--pad);
+    overflow: hidden;
   }
+  /* 3列×3段（各3:2）が画面の高さにも収まる幅に制限する */
   .grid {
-    width: 100%;
-    max-width: 1680px;
+    width: min(100%, 1680px, (100vh - 2 * var(--pad) - 2 * var(--gap)) * 1.5 + 2 * var(--gap));
+    width: min(100%, 1680px, (100svh - 2 * var(--pad) - 2 * var(--gap)) * 1.5 + 2 * var(--gap));
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: clamp(12px, 3vw, 48px);
+    gap: var(--gap);
   }
   .grid > * {
     display: block;
@@ -29,8 +36,11 @@
     object-fit: cover;
     background: #e6e6e6;
   }
-  @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  /* 縦長のスマホだけは1列にしてスクロール */
+  @media (max-width: 560px) and (orientation: portrait) {
+    body { height: auto; overflow: visible; }
+    .grid { width: 100%; grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
