@@ -47,5 +47,17 @@
   <img src="media/IMGP6995.jpg" alt="IMGP6995">
   <video src="media/IMGP7029.mp4" autoplay muted loop playsinline preload="auto"></video>
 </main>
+<script>
+  // autoplay 属性だけで始まらないブラウザ向けに、再生を明示的に開始する
+  const videos = document.querySelectorAll('video');
+  const playAll = () => videos.forEach(v => {
+    v.muted = true;
+    if (v.paused) v.play().catch(() => {});
+  });
+  videos.forEach(v => v.addEventListener('canplay', playAll, { once: true }));
+  window.addEventListener('load', playAll);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) playAll(); });
+  ['pointerdown', 'touchstart', 'scroll'].forEach(e => window.addEventListener(e, playAll, { once: true, passive: true }));
+</script>
 </body>
 </html>
