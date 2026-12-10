@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>片山ワーク 採用ショット</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: #fafafa;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(16px, 5vw, 80px);
+  }
+  .grid {
+    width: 100%;
+    max-width: 1680px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(12px, 3vw, 48px);
+  }
+  .grid > * {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    background: #e6e6e6;
+  }
+  @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main class="grid">
+  <img src="media/IMGP6897.jpg" alt="IMGP6897">
+  <img src="media/IMGP6997.jpg" alt="IMGP6997">
+  <img src="media/IMGP6938.jpg" alt="IMGP6938">
+
+  <video src="media/IMGP7033.mp4" autoplay muted loop playsinline preload="auto"></video>
+  <img src="media/IMGP6979.jpg" alt="IMGP6979">
+  <img src="media/IMGP6902.jpg" alt="IMGP6902">
+
+  <video src="media/IMGP6857.mp4" autoplay muted loop playsinline preload="auto"></video>
+  <img src="media/IMGP6995.jpg" alt="IMGP6995">
+  <video src="media/IMGP7029.mp4" autoplay muted loop playsinline preload="auto"></video>
+</main>
+</body>
+</html>
